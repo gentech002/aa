@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="ms" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DoubleA. — Peneroka Teknologi &amp; Pencinta Alam</title>
+    
+    <!-- Google Fonts: Oswald (Display), Plus Jakarta Sans (Body), Caveat (Handwriting Accent) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Oswald:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Konfigurasi Tailwind & Palet Warna Tersuai -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        bgMain: '#F5F2FB',
+                        lilacPrimary: '#866BBF',
+                        lilacMedium: '#A892D6',
+                        lilacSoft: '#E7DFF7',
+                        lilacCard: '#DFD4F5',
+                        cardGrey: '#F1EFF4',
+                        cardBlueTint: '#EAEAF6',
+                        charcoal: '#1C1924',
+                        mutedText: '#5A5568',
+                    },
+                    fontFamily: {
+                        display: ['Oswald', 'sans-serif'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        script: ['Caveat', 'cursive'],
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 40px -10px rgba(134, 107, 191, 0.12)',
+                        'card': '0 4px 24px -4px rgba(28, 25, 36, 0.04)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Corak titik halus untuk hiasan latar belakang Hero */
+        .dot-pattern {
+            background-image: radial-gradient(#A892D6 1.75px, transparent 1.75px);
+            background-size: 14px 14px;
+        }
+
+        /* Animasi apungan halus untuk elemen grafik */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+        .animate-float {
+            animation: floatSlow 5s ease-in-out infinite;
+        }
+
+        /* Gaya skrol bar kemas */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F5F2FB;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #C8B8EA;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #866BBF;
+        }
+    </style>
+</head>
+<body class="bg-bgMain text-charcoal font-sans antialiased selection:bg-lilacPrimary selection:text-white overflow-x-hidden">
+
+    <!-- ==================== 1. BAR NAVIGASI (NAVBAR) ==================== -->
+    <header class="sticky top-0 z-40 bg-bgMain/85 backdrop-blur-md border-b border-lilacSoft/60">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between">
+            <!-- Logo Monogram DoubleA -->
+            <a href="#utama" class="font-display text-3xl font-bold tracking-tight text-charcoal hover:text-lilacPrimary transition-colors">
+                DoubleA<span class="text-lilacPrimary">.</span>
+            </a>
+
+            <!-- Menu Desktop (Tengah) -->
+            <nav class="hidden md:flex items-center gap-7 text-xs font-semibold tracking-widest uppercase text-mutedText">
+                <a href="#utama" class="text-lilacPrimary hover:text-charcoal transition-colors">Utama</a>
+                <a href="#tentang-saya" class="hover:text-lilacPrimary transition-colors">Tentang Saya</a>
+                <a href="#minat-kemahiran" class="hover:text-lilacPrimary transition-colors">Minat &amp; Kemahiran</a>
+                <a href="#projek-pilihan" class="hover:text-lilacPrimary transition-colors">Projek</a>
+                <a href="#hubungi" class="hover:text-lilacPrimary transition-colors">Hubungi</a>
+            </nav>
+
+            <!-- Butang CTA Kanan & Butang Menu Mudah Alih -->
+            <div class="flex items-center gap-3">
+                <button onclick="openContactModal()" class="hidden sm:inline-flex items-center gap-2 bg-charcoal hover:bg-lilacPrimary text-white text-xs font-semibold tracking-wider uppercase px-5 py-3 rounded-full transition-all duration-300 shadow-sm hover:shadow-md cursor-pointer">
+                    <span>HUBUNGI SAYA</span>
+                    <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                </button>
+
+                <!-- Butang Hamburger untuk Telefon Pintar -->
+                <button id="mobileMenuBtn" onclick="toggleMobileMenu()" aria-label="Buka Menu" class="md:hidden p-2.5 rounded-2xl bg-white text-charcoal shadow-card hover:bg-lilacSoft transition-colors">
+                    <i data-lucide="menu" id="menuIconOpen" class="w-6 h-6"></i>
+                    <i data-lucide="x" id="menuIconClose" class="w-6 h-6 hidden"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Drawer Menu Mudah Alih -->
+        <div id="mobileDrawer" class="hidden md:hidden bg-white border-b border-lilacSoft px-6 pt-4 pb-6 shadow-soft">
+            <nav class="flex flex-col space-y-4 text-sm font-semibold tracking-wider uppercase text-charcoal">
+                <a href="#utama" onclick="toggleMobileMenu()" class="py-1.5 text-lilacPrimary">Utama</a>
+                <a href="#tentang-saya" onclick="toggleMobileMenu()" class="py-1.5 hover:text-lilacPrimary">Tentang Saya</a>
+                <a href="#minat-kemahiran" onclick="toggleMobileMenu()" class="py-1.5 hover:text-lilacPrimary">Minat &amp; Kemahiran</a>
+                <a href="#projek-pilihan" onclick="toggleMobileMenu()" class="py-1.5 hover:text-lilacPrimary">Projek</a>
+                <a href="#hubungi" onclick="toggleMobileMenu()" class="py-1.5 hover:text-lilacPrimary">Hubungi</a>
+                <button onclick="toggleMobileMenu(); openContactModal();" class="mt-2 w-full flex items-center justify-center gap-2 bg-charcoal text-white text-xs font-semibold tracking-wider uppercase py-3.5 rounded-full">
+                    <span>HUBUNGI SAYA</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-5 sm:px-8 pt-6 pb-16 space-y-12 sm:space-y-16">
+
+        <!-- ==================== 2. BAHAGIAN HERO (2 LAJUR ASIMETRI) ==================== -->
+        <section id="utama" class="relative pt-4 sm:pt-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-6 items-center">
+                
+                <!-- Lajur Kiri: Pengenalan & Butang Tindakan -->
+                <div class="lg:col-span-6 space-y-5 text-left z-10">
+                    <p class="text-xs sm:text-sm font-semibold tracking-[0.22em] uppercase text-mutedText">
+                        HAI, SAYA DOUBLEA
+                    </p>
+                    
+                    <h1 class="font-display font-bold uppercase leading-[0.95] tracking-tight text-5xl sm:text-6xl md:text-[4.65rem]">
+                        <span class="block text-charcoal">PENEROKA TEKNOLOGI</span>
+                        <span class="block text-lilacPrimary">&amp; PENCINTA ALAM</span>
+                    </h1>
+
+                    <p class="text-mutedText text-base sm:text-lg max-w-lg leading-relaxed pt-1">
+                        Saya suka mencuba perkara baharu berkaitan teknologi, AI dan aplikasi digital—serta berkongsi ilmu yang dipelajari agar memberi manfaat kepada orang lain.
+                    </p>
+
+                    <!-- Baris Butang CTA -->
+                    <div class="flex flex-wrap items-center gap-4 pt-3">
+                        <a href="#projek-pilihan" class="inline-flex items-center gap-2.5 bg-lilacPrimary hover:bg-charcoal text-white text-xs sm:text-sm font-semibold tracking-wider uppercase px-7 py-4 rounded-full transition-all duration-300 shadow-soft">
+                            <span>LIHAT PROJEK</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </a>
+
+                        <a href="#tentang-saya" class="inline-flex items-center gap-2 text-charcoal hover:text-lilacPrimary text-xs sm:text-sm font-semibold tracking-wider uppercase px-5 py-4 rounded-full border border-lilacSoft bg-white/70 hover:bg-white transition-colors">
+                            <span>KENALI SAYA</span>
+                            <i data-lucide="user" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Lajur Kanan: Bingkai Placeholder Foto / Ilustrasi Botani-Teknologi & Tag Script -->
+                <div class="lg:col-span-6 relative flex justify-center lg:justify-end items-end min-h-[340px] sm:min-h-[410px]">
+                    
+                    <!-- Hiasan Corak Titik Halus di Atas Kanan -->
+                    <div class="dot-pattern w-28 h-28 sm:w-36 sm:h-36 absolute top-0 right-2 sm:right-6 opacity-50 pointer-events-none"></div>
+
+                    <!-- Bulatan Grafik Ungu Pastel Lembut -->
+                    <div class="w-64 h-64 sm:w-80 sm:h-80 rounded-full bg-gradient-to-tr from-lilacCard to-lilacSoft absolute top-8 right-1/2 translate-x-1/2 lg:translate-x-0 lg:right-14 pointer-events-none"></div>
+                    
+                    <!-- Garisan Lengkungan Dekoratif -->
+                    <div class="w-72 h-72 sm:w-[22rem] sm:h-[22rem] rounded-full border border-lilacMedium/30 absolute top-4 right-1/2 translate-x-1/2 lg:translate-x-0 lg:right-10 pointer-events-none"></div>
+
+                    <!-- Bintang & Daun Kecil Pastel -->
+                    <span class="text-white text-2xl absolute top-20 right-12 animate-float select-none">✦</span>
+                    <div class="w-9 h-9 rounded-full bg-white/80 text-lilacPrimary flex items-center justify-center shadow-sm absolute top-14 left-10 sm:left-16 animate-float">
+                        <i data-lucide="sprout" class="w-4 h-4"></i>
+                    </div>
+                    <div class="w-9 h-9 rounded-full bg-white/80 text-charcoal flex items-center justify-center shadow-sm absolute bottom-24 left-6 sm:left-12 animate-float">
+                        <i data-lucide="sparkles" class="w-4 h-4"></i>
+                    </div>
+
+                    <!-- Kontena Placeholder Foto / Avatar Siluet Botani-Teknologi -->
+                    <div class="relative z-10 w-64 sm:w-80 h-[330px] sm:h-[395px] rounded-t-full overflow-hidden border-4 border-white shadow-soft bg-gradient-to-b from-lilacSoft via-white to-lilacCard/70 flex flex-col items-center justify-center p-6 text-center">
+                        <!-- Ilustrasi Siluet Avatar & Daun -->
+                        <div class="relative w-32 h-32 rounded-full bg-white/90 border-2 border-dashed border-lilacMedium flex flex-col items-center justify-center shadow-sm mb-4">
+                            <i data-lucide="user-round" class="w-14 h-14 text-lilacPrimary stroke-[1.5]"></i>
+                            <span class="absolute -bottom-2 -right-2 w-9 h-9 rounded-full bg-lilacPrimary text-white flex items-center justify-center shadow-md">
+                                <i data-lucide="leaf" class="w-4 h-4"></i>
+                            </span>
+                        </div>
+
+                        <span class="font-display font-bold text-xl tracking-wide uppercase text-charcoal">DoubleA</span>
+                        <p class="text-xs text-mutedText mt-1 max-w-[190px] leading-relaxed">
+                    <!-- Kontena Gambar Profil DoubleA -->
+                    <div class="relative z-10 w-64 sm:w-80 h-[330px] sm:h-[395px] rounded-t-full overflow-hidden border-4 border-white shadow-soft bg-gradient-to-b from-lilacSoft via-white to-lilacCard/70">
+                        <img 
+                            src="https://raw.githubusercontent.com/gentech002/DoubleA/main/waguri.jpg" 
+                            onerror="this.onerror=function(){this.src='https://placehold.co/640x800/DFD4F5/1C1924?text=DoubleA';}; this.src='https://github.com/gentech002/DoubleA/blob/main/waguri.jpg?raw=true';"
+                            alt="Gambar Profil DoubleA" 
+                            class="w-full h-full object-cover object-center transition-transform duration-500 hover:scale-105"
+                        >
+                    </div>
+
+                    <!-- Tag Tulisan Tangan Caveat ('Teroka & Kongsi') -->
+                    <div class="z-20 absolute bottom-2 right-0 sm:right-2 bg-white/95 backdrop-blur-md px-5 py-3 rounded-3xl shadow-card border border-lilacSoft flex flex-col items-center text-center">
+                        <span class="font-script text-2xl sm:text-3xl font-bold text-lilacPrimary leading-none">Teroka &amp; Kongsi</span>
+                        <span class="text-[10px] font-semibold uppercase tracking-widest text-mutedText mt-1">Belajar Tanpa Henti</span>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ==================== 3. BAR FALSAFAH & TUMPUAN UTAMA ==================== -->
+        <section aria-label="Tumpuan dan Falsafah DoubleA" class="relative z-20 -mt-4 sm:-mt-6">
+            <div class="bg-white rounded-3xl shadow-card border border-lilacSoft/50 p-6 sm:p-8">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-5 divide-y sm:divide-y-0 lg:divide-x divide-lilacSoft/70">
+                    
+                    <!-- Tonggak 1 -->
+                    <div class="flex flex-col items-center text-center pt-2 sm:pt-0 px-2">
+                        <div class="w-11 h-11 rounded-full bg-lilacSoft flex items-center justify-center text-lilacPrimary mb-3">
+                            <i data-lucide="sparkles" class="w-5 h-5"></i>
+                        </div>
+                        <span class="font-display font-bold text-xl sm:text-2xl uppercase tracking-wide text-charcoal">AI &amp; Digital</span>
+                        <span class="text-xs font-medium text-mutedText mt-1">Meneroka aplikasi harian</span>
+                    </div>
+
+                    <!-- Tonggak 2 -->
+                    <div class="flex flex-col items-center text-center pt-4 sm:pt-0 px-2">
+                        <div class="w-11 h-11 rounded-full bg-lilacSoft flex items-center justify-center text-lilacPrimary mb-3">
+                            <i data-lucide="book-open" class="w-5 h-5"></i>
+                        </div>
+                        <span class="font-display font-bold text-xl sm:text-2xl uppercase tracking-wide text-charcoal">Kongsi Ilmu</span>
+                        <span class="text-xs font-medium text-mutedText mt-1">Panduan mudah difahami</span>
+                    </div>
+
+                    <!-- Tonggak 3 -->
+                    <div class="flex flex-col items-center text-center pt-4 lg:pt-0 px-2">
+                        <div class="w-11 h-11 rounded-full bg-lilacSoft flex items-center justify-center text-lilacPrimary mb-3">
+                            <i data-lucide="leaf" class="w-5 h-5"></i>
+                        </div>
+                        <span class="font-display font-bold text-xl sm:text-2xl uppercase tracking-wide text-charcoal">Alam &amp; Tanaman</span>
+                        <span class="text-xs font-medium text-mutedText mt-1">Peminat hijau (masih belajar!)</span>
+                    </div>
+
+                    <!-- Tonggak 4 -->
+                    <div class="flex flex-col items-center text-center pt-4 lg:pt-0 px-2">
+                        <div class="w-11 h-11 rounded-full bg-lilacSoft flex items-center justify-center text-lilacPrimary mb-3">
+                            <i data-lucide="refresh-cw" class="w-5 h-5"></i>
+                        </div>
+                        <span class="font-display font-bold text-xl sm:text-2xl uppercase tracking-wide text-charcoal">Terus Belajar</span>
+                        <span class="text-xs font-medium text-mutedText mt-1">Cuba sampai berjaya</span>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 4. BAHAGIAN CERITA TENTANG SAYA ==================== -->
+        <section id="tentang-saya" class="bg-white rounded-3xl p-6 sm:p-10 shadow-card border border-lilacSoft/60 relative overflow-hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <!-- Tajuk & Ringkasan Sisi Kiri -->
+                <div class="lg:col-span-4 space-y-3">
+                    <span class="inline-block text-[11px] font-bold tracking-[0.2em] uppercase bg-lilacSoft text-lilacPrimary px-3.5 py-1.5 rounded-full">
+                        KENALI DOUBLEA
+                    </span>
+                    <h2 class="font-display font-bold text-3xl sm:text-4xl uppercase leading-tight text-charcoal">
+                        CERITA TENTANG SAYA
+                    </h2>
+                    <p class="font-script text-2xl sm:text-3xl text-lilacPrimary pt-1">
+                        “Sesiapa sahaja boleh belajar teknologi dengan minat &amp; panduan yang sesuai.”
+                    </p>
+                </div>
+
+                <!-- 3 Perenggan Cerita Peribadi Sisi Kanan -->
+                <div class="lg:col-span-8 space-y-4 text-sm sm:text-base text-mutedText leading-relaxed">
+                    <p>
+                        Saya seorang yang suka belajar dan mencuba sesuatu yang baharu, walaupun kadangkala perlu mencuba beberapa kali sebelum berjaya. Bagi saya, proses mencuba itulah yang paling menyeronokkan—dan saya percaya sesiapa sahaja boleh mempelajari teknologi, asalkan mempunyai minat, peluang dan panduan yang sesuai.
+                    </p>
+                    <p>
+                        Saya juga amat suka berkongsi perkara yang saya pelajari dengan orang lain. Pada pandangan saya, ilmu atau tip yang kita anggap kecil mungkin sebenarnya memberi manfaat yang besar kepada orang lain yang sedang mencari jawapan.
+                    </p>
+                    <p>
+                        Selain teruja meneroka dunia teknologi, AI dan aplikasi digital, saya juga meminati alam sekitar dan tanaman—walaupun sejujurnya saya masih tidak pandai berkebun! Apabila ada masa lapang, saya gemar meluangkan masa melihat kehijauan tanaman, membaca buku dan meneroka idea-idea baharu.
+                    </p>
+                    <div class="pt-2">
+                        <span class="inline-flex items-center gap-2 bg-bgMain border border-lilacSoft text-charcoal text-xs font-medium px-4 py-2 rounded-full">
+                            <i data-lucide="sparkles" class="w-3.5 h-3.5 text-lilacPrimary"></i>
+                            <span>Masih belajar dan mencuba cara baharu menggunakan teknologi dalam kehidupan seharian.</span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== BAR HAK CIPTA RINGKAS ==================== -->
+    <footer class="border-t border-lilacSoft/80 bg-white/60">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-mutedText">
+            <div class="flex items-center gap-2">
+                <span class="font-display font-bold text-base text-charcoal">DoubleA<span class="text-lilacPrimary">.</span></span>
+                <span>&copy; 2026 DoubleA. Dibina dengan semangat terus belajar.</span>
+            </div>
+            <div class="flex items-center gap-5 font-medium">
+                <a href="https://wa.me/60123456789" target="_blank" rel="noopener noreferrer" class="hover:text-lilacPrimary transition-colors">WhatsApp</a>
+                <a href="mailto:doubleA@gmail.com" class="hover:text-lilacPrimary transition-colors">doubleA@gmail.com</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== MODAL PRATONTON PROJEK & MINAT ==================== -->
+    <div id="projectModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-charcoal/50 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-lilacSoft relative">
+            <button onclick="closeProjectModal()" aria-label="Tutup Modal" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-bgMain hover:bg-lilacSoft text-charcoal flex items-center justify-center transition-colors cursor-pointer">
+                <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+
+            <span id="modalCategory" class="inline-block text-[10px] font-bold tracking-widest uppercase bg-lilacSoft text-lilacPrimary px-3 py-1 rounded-full mb-3">
+                Kategori
+            </span>
+            <h3 id="modalTitle" class="font-display font-bold text-2xl sm:text-3xl uppercase text-charcoal">
+                Tajuk Butiran
+            </h3>
+            <p id="modalDesc" class="text-sm text-mutedText mt-2 leading-relaxed">
+                Huraian terperinci akan dipaparkan di sini.
+            </p>
+
+            <!-- Sorotan Utama Dalam Modal -->
+            <div class="mt-5 rounded-2xl bg-bgMain border border-lilacSoft p-4 space-y-2.5">
+                <div class="text-xs font-bold uppercase tracking-wider text-charcoal">Apa Yang Saya Lakukan:</div>
+                <ul id="modalHighlights" class="space-y-1.5 text-xs text-mutedText"></ul>
+            </div>
+
+            <div class="mt-5 flex flex-wrap items-center justify-between gap-3 pt-2">
+                <div id="modalTags" class="flex flex-wrap gap-1.5"></div>
+                <button onclick="closeProjectModal(); openContactModal();" class="inline-flex items-center gap-2 bg-charcoal hover:bg-lilacPrimary text-white text-xs font-semibold uppercase tracking-wider px-5 py-2.5 rounded-full transition-colors cursor-pointer">
+                    <span>Sembang Tentang Ini</span>
+                    <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL BORANG HUBUNGI / MESEJ PANTAS ==================== -->
+    <div id="contactModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-charcoal/50 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-lilacSoft relative">
+            <button onclick="closeContactModal()" aria-label="Tutup Borang" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-bgMain hover:bg-lilacSoft text-charcoal flex items-center justify-center transition-colors cursor-pointer">
+                <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+
+            <span class="text-[11px] font-bold tracking-widest uppercase text-lilacPrimary">Hubungi DoubleA</span>
+            <h3 class="font-display font-bold text-2xl sm:text-3xl uppercase text-charcoal mt-1">
+                HANTAR MESEJ RINGKAS
+            </h3>
+            <p class="text-xs text-mutedText mt-1">
+                Tulis mesej ringkas di bawah atau terus hubungi melalui WhatsApp (+60123456789) / E-mel (doubleA@gmail.com).
+            </p>
+
+            <form id="contactForm" onsubmit="handleContactSubmit(event)" class="mt-5 space-y-3.5">
+                <div>
+                    <label class="block text-xs font-semibold text-charcoal mb-1">Nama Anda</label>
+                    <input type="text" id="senderName" required placeholder="Masukkan nama anda" class="w-full bg-bgMain border border-lilacSoft focus:border-lilacPrimary focus:outline-none rounded-2xl px-4 py-2.5 text-sm text-charcoal">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-charcoal mb-1">Topik Perbualan</label>
+                    <select id="senderTopic" class="w-full bg-bgMain border border-lilacSoft focus:border-lilacPrimary focus:outline-none rounded-2xl px-4 py-2.5 text-sm text-charcoal">
+                        <option>Perkongsian Ilmu &amp; Pembelajaran Digital</option>
+                        <option>Penggunaan AI &amp; Aplikasi Harian</option>
+                        <option>Bahan Pembelajaran Kendiri</option>
+                        <option>Sembang Santai &amp; Tip Tanaman</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-charcoal mb-1">Mesej Anda</label>
+                    <textarea id="senderMessage" rows="3" required placeholder="Hai DoubleA, saya berminat untuk..." class="w-full bg-bgMain border border-lilacSoft focus:border-lilacPrimary focus:outline-none rounded-2xl px-4 py-2.5 text-sm text-charcoal"></textarea>
+                </div>
+                <div class="grid grid-cols-2 gap-2.5 pt-1">
+                    <button type="submit" class="w-full bg-lilacPrimary hover:bg-charcoal text-white text-xs font-semibold tracking-wider uppercase py-3.5 rounded-full transition-colors shadow-soft cursor-pointer">
+                        Hantar Mesej
+                    </button>
+                    <button type="button" onclick="sendViaWhatsApp()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold tracking-wider uppercase py-3.5 rounded-full transition-colors cursor-pointer">
+                        Terus ke WhatsApp
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== NOTIFIKASI TOAST (PENGGANTI ALERT) ==================== -->
+    <div id="toastNotification" class="fixed bottom-5 right-5 z-50 hidden items-center gap-3 bg-charcoal text-white px-5 py-3.5 rounded-2xl shadow-xl border border-white/10 text-xs font-medium">
+        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+        <span id="toastMessage">Mesej berjaya dihantar!</span>
+    </div>
+
+    <!-- ==================== SKRIP INTERAKTIF ==================== -->
+    <script>
+        // Inisialisasi ikon Lucide
+        lucide.createIcons();
+
+        // Data Butiran Minat, Kemahiran & Hasil Kerja DoubleA
+        const doubleAItems = [
+            {
+                category: "Kemahiran & Minat",
+                title: "Mengajar & Berkongsi Ilmu",
+                desc: "Saya percaya setiap orang mampu menguasai teknologi jika diberi peluang dan panduan yang jelas. Saya suka memecahkan topik yang nampak rumit kepada langkah-langkah ringkas yang mudah diikuti.",
+                highlights: [
+                    "Menyusun panduan langkah demi langkah untuk pemula.",
+                    "Berkongsi tip teknologi kecil yang memberi impak besar dalam tugasan harian.",
+                    "Menggalakkan pembelajaran tanpa rasa takut mencuba."
+                ],
+                tags: ["Kongsi Ilmu", "Panduan Mudah", "Komuniti"]
+            },
+            {
+                category: "Eksperimen Digital",
+                title: "AI Untuk Tugasan Harian",
+                desc: "Saya gemar meneroka pelbagai alat kecerdasan buatan (AI) dan aplikasi digital untuk melihat bagaimana ia boleh membantu menjimatkan masa, menyusun idea dan memudahkan kerja seharian.",
+                highlights: [
+                    "Mencuba pelbagai pembantu AI untuk penulisan, ringkasan nota dan penjanaan idea.",
+                    "Menggabungkan aplikasi digital bagi melancarkan aliran kerja harian.",
+                    "Sentiasa menguji fungsi baharu melalui pendekatan cuba-jaya."
+                ],
+                tags: ["AI Assistants", "Produktiviti", "Aplikasi Digital"]
+            },
+            {
+                category: "Hasil Kerja & Projek",
+                title: "Bahan Pembelajaran Digital",
+                desc: "Koleksi nota ringkas dan aktiviti interaktif yang saya bangunkan sendiri untuk membantu sesiapa sahaja belajar secara kendiri mengikut keselesaan masa masing-masing.",
+                highlights: [
+                    "Nota visual yang tersusun, padat dan terus ke isi penting.",
+                    "Aktiviti latihan kendiri untuk menguji kefahaman secara praktikal.",
+                    "Direka supaya mudah diakses melalui telefon pintar mahupun komputer."
+                ],
+                tags: ["Nota Digital", "Pembelajaran Kendiri", "Aktiviti Interaktif"]
+            },
+            {
+                category: "Minat Peribadi",
+                title: "Alam Sekitar & Tanaman",
+                desc: "Di luar skrin digital, saya amat menyukai kehijauan tanaman dan alam sekitar. Walaupun saya belum pandai berkebun, memerhati tanaman dan membaca tentang alam memberi ketenangan serta inspirasi baharu.",
+                highlights: [
+                    "Meluangkan masa lapang memerhati keindahan pokok dan daun hijau.",
+                    "Membaca bahan bacaan berkaitan alam sekitar dan kelestarian.",
+                    "Masih belajar asas penjagaan tanaman sedikit demi sedikit!"
+                ],
+                tags: ["Pencinta Alam", "Bacaan Santai", "Masih Belajar"]
+            }
+        ];
+
+        // Buka / Tutup Menu Mudah Alih
+        function toggleMobileMenu() {
+            const drawer = document.getElementById('mobileDrawer');
+            const openIcon = document.getElementById('menuIconOpen');
+            const closeIcon = document.getElementById('menuIconClose');
+            
+            drawer.classList.toggle('hidden');
+            openIcon.classList.toggle('hidden');
+            closeIcon.classList.toggle('hidden');
+        }
+
+        // Buka Modal Pratonton Projek & Minat
+        function openProjectModal(index) {
+            const item = doubleAItems[index];
+            document.getElementById('modalCategory').textContent = item.category;
+            document.getElementById('modalTitle').textContent = item.title;
+            document.getElementById('modalDesc').textContent = item.desc;
+
+            const highlightsContainer = document.getElementById('modalHighlights');
+            highlightsContainer.innerHTML = item.highlights.map(point => 
+                `<li class="flex items-start gap-2"><span class="text-lilacPrimary font-bold">✦</span><span>${point}</span></li>`
+            ).join('');
+
+            const tagsContainer = document.getElementById('modalTags');
+            tagsContainer.innerHTML = item.tags.map(tag => 
+                `<span class="text-[11px] bg-bgMain text-mutedText px-3 py-1 rounded-full font-medium">${tag}</span>`
+            ).join('');
+
+            const modal = document.getElementById('projectModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeProjectModal() {
+            const modal = document.getElementById('projectModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Buka / Tutup Modal Hubungi Saya
+        function openContactModal() {
+            const modal = document.getElementById('contactModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeContactModal() {
+            const modal = document.getElementById('contactModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Hantar Borang Ringkas (Papar Pengesahan & Pilihan E-mel)
+        function handleContactSubmit(event) {
+            event.preventDefault();
+            const name = document.getElementById('senderName').value;
+            const topic = document.getElementById('senderTopic').value;
+            const message = document.getElementById('senderMessage').value;
+
+            const mailtoSubject = encodeURIComponent(`[Portfolio DoubleA] ${topic} - daripada ${name}`);
+            const mailtoBody = encodeURIComponent(`Hai DoubleA,\n\nNama: ${name}\nTopik: ${topic}\n\nMesej:\n${message}`);
+            
+            closeContactModal();
+            event.target.reset();
+            showToast("Membuka aplikasi e-mel untuk menghantar mesej kepada doubleA@gmail.com...");
+            window.location.href = `mailto:doubleA@gmail.com?subject=${mailtoSubject}&body=${mailtoBody}`;
+        }
+
+        // Terus Hantar ke WhatsApp DoubleA
+        function sendViaWhatsApp() {
+            const name = document.getElementById('senderName').value || "Pelawat Portfolio";
+            const topic = document.getElementById('senderTopic').value;
+            const message = document.getElementById('senderMessage').value || "Hai DoubleA! Saya melawat laman portfolio anda dan ingin berhubung.";
+
+            const waText = encodeURIComponent(`Hai DoubleA! Saya ${name}.\nTopik: ${topic}\n\n${message}`);
+            closeContactModal();
+            window.open(`https://wa.me/60123456789?text=${waText}`, '_blank', 'noopener,noreferrer');
+        }
+
+        // Papar Notifikasi Toast Tanpa Menggunakan alert()
+        function showToast(message) {
+            const toast = document.getElementById('toastNotification');
+            const toastMsg = document.getElementById('toastMessage');
+            toastMsg.textContent = message;
+
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+
+            setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 3500);
+        }
+
+        // Tutup modal apabila klik di luar kotak dialog
+        window.addEventListener('click', function(e) {
+            const projectModal = document.getElementById('projectModal');
+            const contactModal = document.getElementById('contactModal');
+            if (e.target === projectModal) closeProjectModal();
+            if (e.target === contactModal) closeContactModal();
+        });
+    </script>
+</body>
+</html>
